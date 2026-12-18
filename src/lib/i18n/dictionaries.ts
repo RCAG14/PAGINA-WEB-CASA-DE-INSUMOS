@@ -13,6 +13,11 @@ const es = {
         "Cajas de devoluciones de Amazon en Bolivia y desarrollo web a medida para negocios de todo el mundo.",
       ogLocale: "es_ES",
     },
+    accesorios: {
+      title: "Ventas por menor de accesorios en La Paz | Casa de Insumos",
+      description:
+        "Auriculares, audífonos, cargadores, cables, power banks, smartwatch y cámaras nuevos, con garantía de tienda de 1 año. Pide por WhatsApp o visítanos en Galería Ganesha, La Paz.",
+    },
     cajas: {
       title: "Cajas de Devoluciones de Amazon en Bolivia",
       description:
@@ -234,6 +239,40 @@ const es = {
     footnote:
       "El desglose exacto de artículos, condición y valor por unidad se registra en el manifiesto interno y se reserva hasta el despacho.",
   },
+  lightbox: {
+    open: "Ver foto en grande",
+    close: "Cerrar",
+    previous: "Foto anterior",
+    next: "Foto siguiente",
+    zoomIn: "Acercar",
+    zoomOut: "Alejar",
+    hint: "Pellizca, usa la rueda o toca la foto para hacer zoom",
+    dialogLabel: "Visor de fotos",
+  },
+  accesorios: {
+    eyebrow: "Tienda de accesorios",
+    title: "Ventas por menor de accesorios",
+    slogan: "Confiables, nuevos y con garantía de tienda de 1 año",
+    description:
+      "Auriculares, cargadores, power banks, smartwatch, cámaras y más. Pide por WhatsApp o visítanos en nuestro stand.",
+    ctaCatalog: "Ver catálogo",
+    ctaStand: "Cómo llegar",
+    chips: ["Productos nuevos", "Garantía de 1 año", "Pedido por WhatsApp"],
+    productsLabel: "productos",
+    standEyebrow: "Nuestro nuevo stand",
+    standTitle: "Visítanos en {nombre}",
+    standDescription: "Ven a ver y probar los productos antes de comprar.",
+    standMapLink: "Abrir en Google Maps",
+    standMapTitle: "Ubicación del stand en Google Maps",
+    catalogEyebrow: "Catálogo completo",
+    catalogTitle: "Elige tu accesorio",
+    catalogDescription: "Precios en bolivianos. Toca una foto para verla en grande.",
+    categoriesNav: "Categorías",
+    orderCta: "Pedir por WhatsApp",
+    soldOut: "Agotado",
+    whatsappMessage: "Hola, vengo de la página de Casa de Insumos y quiero pedir: {nombre} ({precio}).",
+    photoAlt: "{nombre} — foto {n}",
+  },
   addToCartPanel: {
     quantity: "Cantidad",
     inStockSuffix: "en stock",
@@ -384,6 +423,16 @@ const es = {
           "Cotización directa por WhatsApp",
         ],
         cta: "Ver paquetes",
+      },
+      accesorios: {
+        eyebrow: "Venta por menor",
+        titulo: "Ventas por menor de accesorios",
+        puntos: [
+          "Auriculares, cargadores, power banks y más",
+          "Nuevos y con garantía de tienda de 1 año",
+          "Pedido directo por WhatsApp o en nuestro stand",
+        ],
+        cta: "Ver accesorios",
       },
     },
   },
@@ -564,6 +613,11 @@ const en: typeof es = {
         "Custom web development for businesses in any country: websites, systems, dashboards and chatbots. Packages priced in US dollars. Get a quote on WhatsApp.",
       ogDescription:
         "Custom websites, systems, dashboards and chatbots for any kind of business, wherever you are.",
+    },
+    accesorios: {
+      title: "Retail accessories in La Paz | Casa de Insumos",
+      description:
+        "Brand new earbuds, headphones, chargers, cables, power banks, smartwatches and cameras with a 1-year store warranty. Order on WhatsApp or visit us at Galería Ganesha, La Paz.",
     },
     organization:
       "Amazon return boxes in Bolivia with verified manifests, and custom web development for businesses in any country.",
@@ -770,6 +824,40 @@ const en: typeof es = {
     footnote:
       "The exact breakdown of items, condition and per-unit value is recorded in the internal manifest and reserved until dispatch.",
   },
+  lightbox: {
+    open: "View larger photo",
+    close: "Close",
+    previous: "Previous photo",
+    next: "Next photo",
+    zoomIn: "Zoom in",
+    zoomOut: "Zoom out",
+    hint: "Pinch, scroll or tap the photo to zoom",
+    dialogLabel: "Photo viewer",
+  },
+  accesorios: {
+    eyebrow: "Accessories store",
+    title: "Retail accessories",
+    slogan: "Reliable, brand new and with a 1-year store warranty",
+    description:
+      "Earbuds, chargers, power banks, smartwatches, cameras and more. Order on WhatsApp or visit our stand.",
+    ctaCatalog: "View catalog",
+    ctaStand: "Directions",
+    chips: ["Brand new products", "1-year warranty", "Order on WhatsApp"],
+    productsLabel: "products",
+    standEyebrow: "Our new stand",
+    standTitle: "Visit us at {nombre}",
+    standDescription: "Come see and try the products before you buy.",
+    standMapLink: "Open in Google Maps",
+    standMapTitle: "Stand location on Google Maps",
+    catalogEyebrow: "Full catalog",
+    catalogTitle: "Pick your accessory",
+    catalogDescription: "Prices in bolivianos. Tap a photo to view it larger.",
+    categoriesNav: "Categories",
+    orderCta: "Order on WhatsApp",
+    soldOut: "Sold out",
+    whatsappMessage: "Hi, I found you on the Casa de Insumos website and I'd like to order: {nombre} ({precio}).",
+    photoAlt: "{nombre} — photo {n}",
+  },
   addToCartPanel: {
     quantity: "Quantity",
     inStockSuffix: "in stock",
@@ -920,6 +1008,16 @@ const en: typeof es = {
           "Direct quotes over WhatsApp",
         ],
         cta: "View packages",
+      },
+      accesorios: {
+        eyebrow: "Retail",
+        titulo: "Retail Accessories",
+        puntos: [
+          "Earbuds, chargers, power banks and more",
+          "Brand new with a 1-year store warranty",
+          "Order on WhatsApp or at our stand",
+        ],
+        cta: "View accessories",
       },
     },
   },

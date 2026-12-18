@@ -17,6 +17,11 @@ import { SpecSheet } from "@/components/site/spec-sheet";
 import { CriticalWarningBanner } from "@/components/site/critical-warning-banner";
 import { BoxContentList } from "@/components/site/box-content-list";
 import { MysteryPanel } from "@/components/site/mystery-panel";
+import {
+  LightboxProvider,
+  LightboxTrigger,
+  type LightboxImage,
+} from "@/components/site/image-lightbox";
 import { getCajaBySlug } from "@/lib/data/cajas";
 import { getNumeroWhatsappPrincipal } from "@/lib/data/contacto";
 import { formatPrice } from "@/lib/format";
@@ -43,8 +48,22 @@ export default async function ProductPage(props: PageProps<"/productos/[slug]">)
   const tieneValorEstimado = box.valorRetailEstimado > box.precio;
   const mensajeWhatsapp = `Hola, vengo de la página de Casa de Insumos y quisiera consultar por la caja "${box.nombre}" (${box.specs.skuCaja}).`;
 
+  // Todas las fotos de la ficha (principal + referencias) en un mismo visor.
+  const fotoPrincipalAlt = dict.boxVisual.imageAlt
+    .replace("{name}", box.nombre)
+    .replace("{category}", box.clasificacion.label);
+  const fotos: LightboxImage[] = [
+    ...(box.imagenUrl ? [{ src: box.imagenUrl, alt: fotoPrincipalAlt }] : []),
+    ...(box.tipo === "sorpresa"
+      ? box.imagenesReferencia.map((src, i) => ({
+          src,
+          alt: dict.mysteryPanel.referenceImageAlt.replace("{n}", String(i + 1)),
+        }))
+      : []),
+  ];
+
   return (
-    <>
+    <LightboxProvider images={fotos}>
       <div className={cn(HOME_CONTAINER, "py-6 lg:py-10")}>
         <Breadcrumb className="mb-6">
           <BreadcrumbList>
@@ -74,11 +93,21 @@ export default async function ProductPage(props: PageProps<"/productos/[slug]">)
         {/* Arriba: lo necesario para decidir y comprar (foto, precio, estado, botón). */}
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
           <div className="flex flex-col gap-3 lg:sticky lg:top-24 lg:self-start">
-            <BoxVisual
-              box={box}
-              className={cn("aspect-4/3 sm:aspect-square", outOfStock && "grayscale")}
-              iconClassName="size-14"
-            />
+            {box.imagenUrl ? (
+              <LightboxTrigger src={box.imagenUrl} className="w-full rounded-xl">
+                <BoxVisual
+                  box={box}
+                  className={cn("aspect-4/3 sm:aspect-square", outOfStock && "grayscale")}
+                  iconClassName="size-14"
+                />
+              </LightboxTrigger>
+            ) : (
+              <BoxVisual
+                box={box}
+                className={cn("aspect-4/3 sm:aspect-square", outOfStock && "grayscale")}
+                iconClassName="size-14"
+              />
+            )}
             {!box.imagenUrl && (
               <p className="text-center text-xs text-muted-foreground">{t.representationNote}</p>
             )}
@@ -172,6 +201,6 @@ export default async function ProductPage(props: PageProps<"/productos/[slug]">)
           </div>
         </div>
       </div>
-    </>
+    </LightboxProvider>
   );
 }

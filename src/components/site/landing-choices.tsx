@@ -1,7 +1,17 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowDown, ArrowRight, Boxes, Check, MonitorCog, type LucideIcon } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowRight,
+  Boxes,
+  Check,
+  Headphones,
+  MonitorCog,
+  type LucideIcon,
+} from "lucide-react";
+import { PRECIO_MINIMO_ACCESORIOS } from "@/data/accesorios";
 import { getPrecioMinimoCajas } from "@/lib/data/cajas";
+import { RUTA_ACCESORIOS } from "@/lib/secciones";
 import { getPrecioMinimoPaquetes } from "@/lib/data/desarrollo";
 import { formatPrice, formatUsd } from "@/lib/format";
 import { HOME_CONTAINER } from "@/lib/layout";
@@ -22,7 +32,7 @@ type Opcion = {
 };
 
 /**
- * Portada: un encabezado corto que dice qué es Casa de Insumos y dos opciones
+ * Portada: un encabezado corto que dice qué es Casa de Insumos y tres opciones
  * grandes que llevan directo a cada línea de negocio. Cada tarjeta resume lo
  * esencial (puntos clave + precio de referencia) para decidir sin leer más.
  * El fondo de cada tarjeta es una ilustración propia en la paleta de la marca
@@ -50,6 +60,14 @@ export async function LandingChoices() {
       imagenUrl: "/portada/servicio-webdev.svg",
       precioDesde: precioPaquetes === null ? null : formatUsd(precioPaquetes),
       ...t.webdev,
+    },
+    {
+      href: RUTA_ACCESORIOS,
+      icon: Headphones,
+      // Foto real del catálogo (src/data/accesorios.ts) en vez de ilustración.
+      imagenUrl: "/accesorios/30-jbl-tune-720bt-en-uso.jpg",
+      precioDesde: formatPrice(PRECIO_MINIMO_ACCESORIOS),
+      ...t.accesorios,
     },
   ];
 
@@ -79,10 +97,17 @@ export async function LandingChoices() {
           </p>
         </div>
 
-        <ul className="grid gap-4 md:grid-cols-2 lg:flex-1 lg:gap-6">
+        {/* Tres opciones: 1 columna en celular, 2 + 1 a lo ancho en tablet y 3 en escritorio. */}
+        <ul className="grid gap-4 md:grid-cols-2 lg:flex-1 lg:grid-cols-3 lg:gap-6">
           {opciones.map(
             ({ href, icon: Icon, imagenUrl, precioDesde, eyebrow, titulo, puntos, cta }, i) => (
-              <li key={href} className="flex flex-col">
+              <li
+                key={href}
+                className={cn(
+                  "flex flex-col",
+                  i === opciones.length - 1 && opciones.length % 2 === 1 && "md:col-span-2 lg:col-span-1"
+                )}
+              >
                 <ScrollReveal delayMs={150 + i * 120} className="flex flex-1 flex-col">
                   <Link
                     href={href}
@@ -98,7 +123,7 @@ export async function LandingChoices() {
                         alt=""
                         fill
                         priority
-                        sizes="(min-width: 768px) 50vw, 100vw"
+                        sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                         // object-top: el dibujo está en la mitad superior de la ilustración.
                         className="object-cover object-top transition-transform duration-700 group-hover:scale-105 group-focus-visible:scale-105 motion-reduce:transition-none"
                       />

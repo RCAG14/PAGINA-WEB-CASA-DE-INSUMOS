@@ -12,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: SITE_URL, changeFrequency: "weekly", priority: 1 },
     { url: `${SITE_URL}/cajas-devoluciones-amazon-bolivia`, changeFrequency: "daily", priority: 0.9 },
     { url: `${SITE_URL}/desarrollo-web`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE_URL}/accesorios`, changeFrequency: "weekly", priority: 0.8 },
   ];
 
   const productRoutes: MetadataRoute.Sitemap = cajas.map((caja) => ({

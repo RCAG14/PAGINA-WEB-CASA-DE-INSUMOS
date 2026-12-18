@@ -35,6 +35,11 @@ export async function SiteNavbar({ seccion }: { seccion: SeccionSitio }) {
       { href: `${RUTA_CATALOGO}#como-comprar`, label: dict.howToBuy.eyebrow },
       { href: "#contacto", label: dict.header.navContact },
     ],
+    accesorios: [
+      { href: "#catalogo", label: dict.header.navCatalog },
+      { href: "#stand", label: dict.accesorios.standEyebrow },
+      { href: "#contacto", label: dict.header.navContact },
+    ],
   };
 
   const esCajas = seccion === "cajas";

@@ -3,7 +3,7 @@ import { ExternalLink, Link2, Mail, MapPin, MessageCircle } from "lucide-react";
 import { getNumeroWhatsappPrincipal, getRedesSociales } from "@/lib/data/contacto";
 import { getLogo } from "@/lib/data/landing";
 import { HOME_CONTAINER } from "@/lib/layout";
-import type { SeccionSitio } from "@/lib/secciones";
+import { RUTA_ACCESORIOS, type SeccionSitio } from "@/lib/secciones";
 import { getDictionary } from "@/lib/i18n/locale";
 import { getPlataformaRedSocial, getRedSocialHref } from "@/lib/redes-sociales";
 import { buildWhatsAppLink, cn } from "@/lib/utils";
@@ -52,6 +52,7 @@ export async function SiteFooter({
     portada: dict.footer.description,
     cajas: dict.footer.cajasDescription,
     webdev: dict.webdev.contact.footerDescription,
+    accesorios: dict.meta.accesorios.description,
   }[seccion];
   const containerClassName = HOME_CONTAINER;
   const servicios = dict.homeLanding.choices;
@@ -163,6 +164,11 @@ export async function SiteFooter({
             <li>
               <Link href="/desarrollo-web" className={CONTACT_LINK}>
                 {servicios.webdev.titulo}
+              </Link>
+            </li>
+            <li>
+              <Link href={RUTA_ACCESORIOS} className={CONTACT_LINK}>
+                {servicios.accesorios.titulo}
               </Link>
             </li>
           </ul>

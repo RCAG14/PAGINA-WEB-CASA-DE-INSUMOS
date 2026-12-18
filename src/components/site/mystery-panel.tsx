@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Lock, ShieldCheck, Sparkles } from "lucide-react";
+import { LightboxTrigger } from "@/components/site/image-lightbox";
 import { formatPrice } from "@/lib/format";
 import { getDictionary } from "@/lib/i18n/locale";
 import type { SurpriseBox } from "@/lib/types";
@@ -73,21 +74,27 @@ export async function MysteryPanel({ box }: { box: SurpriseBox }) {
             <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               {dict.mysteryPanel.undisclosedLabel}
             </p>
+            {/* Cada miniatura abre el visor a pantalla completa (LightboxProvider de la ficha). */}
             <div className="grid grid-cols-4 gap-2 sm:grid-cols-6">
-              {box.imagenesReferencia.map((url, i) => (
-                <div
-                  key={url}
-                  className="relative aspect-square overflow-hidden rounded-lg border border-accent/70 bg-background"
-                >
-                  <Image
+              {box.imagenesReferencia.map((url, i) => {
+                const alt = dict.mysteryPanel.referenceImageAlt.replace("{n}", String(i + 1));
+                return (
+                  <LightboxTrigger
+                    key={url}
                     src={url}
-                    alt={dict.mysteryPanel.referenceImageAlt.replace("{n}", String(i + 1))}
-                    fill
-                    sizes="120px"
-                    className="object-cover"
-                  />
-                </div>
-              ))}
+                    alt={alt}
+                    className="group relative aspect-square overflow-hidden rounded-lg border border-accent/70 bg-background"
+                  >
+                    <Image
+                      src={url}
+                      alt={alt}
+                      fill
+                      sizes="120px"
+                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </LightboxTrigger>
+                );
+              })}
             </div>
             <p className="mt-2 text-xs text-muted-foreground">{dict.mysteryPanel.footnote}</p>
           </div>
