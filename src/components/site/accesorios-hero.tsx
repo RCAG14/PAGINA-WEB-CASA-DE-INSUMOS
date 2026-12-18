@@ -3,7 +3,8 @@ import Link from "next/link";
 import { ArrowDown, BadgeCheck, Headphones, MapPin, MessageCircle, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LightboxProvider, LightboxTrigger } from "@/components/site/image-lightbox";
-import { ACCESORIOS, FOTOS_BANNER, fotosDe } from "@/data/accesorios";
+import { FOTOS_BANNER } from "@/data/accesorios";
+import { getResumenAccesorios } from "@/lib/data/accesorios";
 import { getDictionary } from "@/lib/i18n/locale";
 import { HOME_CONTAINER } from "@/lib/layout";
 import { cn } from "@/lib/utils";
@@ -16,13 +17,10 @@ const CHIP_ICONS = [BadgeCheck, ShieldCheck, MessageCircle];
  * horizontal que se desliza con el dedo. Cada foto abre el visor.
  */
 export async function AccesoriosHero() {
-  const { dict } = await getDictionary();
+  const [{ dict }, resumen] = await Promise.all([getDictionary(), getResumenAccesorios()]);
   const t = dict.accesorios;
 
-  const fotos = FOTOS_BANNER.map((src) => ({
-    src,
-    alt: ACCESORIOS.find((p) => fotosDe(p).includes(src))?.nombre ?? t.title,
-  }));
+  const fotos = FOTOS_BANNER.map((src) => ({ src, alt: t.title }));
   const collage = fotos.slice(0, 5);
 
   return (
@@ -74,7 +72,7 @@ export async function AccesoriosHero() {
                 variant="secondary"
                 className="shadow-elevation-md"
               >
-                {t.ctaCatalog} · {ACCESORIOS.length} {t.productsLabel}
+                {t.ctaCatalog} · {resumen.total} {t.productsLabel}
                 <ArrowDown className="size-4" />
               </Button>
               <Button

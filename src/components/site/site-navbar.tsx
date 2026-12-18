@@ -1,10 +1,11 @@
 import { CartSheet } from "@/components/site/cart-sheet";
+import { AccesoriosCartSheet } from "@/components/site/accesorios-cart-sheet";
 import { Navbar, type NavbarLink } from "@/components/site/navbar";
 import { getSession } from "@/lib/auth/session";
 import { getLogo } from "@/lib/data/landing";
 import { getDictionary } from "@/lib/i18n/locale";
 import { HOME_CONTAINER } from "@/lib/layout";
-import { RUTA_CATALOGO, type SeccionSitio } from "@/lib/secciones";
+import { RUTA_ACCESORIOS, RUTA_CATALOGO, type SeccionSitio } from "@/lib/secciones";
 
 /**
  * Navbar reutilizable del sitio público: `<SiteNavbar seccion="cajas" />`.
@@ -36,8 +37,8 @@ export async function SiteNavbar({ seccion }: { seccion: SeccionSitio }) {
       { href: "#contacto", label: dict.header.navContact },
     ],
     accesorios: [
-      { href: "#catalogo", label: dict.header.navCatalog },
-      { href: "#stand", label: dict.accesorios.standEyebrow },
+      { href: `${RUTA_ACCESORIOS}#catalogo`, label: dict.header.navCatalog },
+      { href: `${RUTA_ACCESORIOS}#stand`, label: dict.accesorios.standEyebrow },
       { href: "#contacto", label: dict.header.navContact },
     ],
   };
@@ -51,7 +52,7 @@ export async function SiteNavbar({ seccion }: { seccion: SeccionSitio }) {
       containerClassName={HOME_CONTAINER}
       // `undefined` oculta la cuenta; `null` muestra "Iniciar sesión".
       session={esCajas ? undefined : session ? { nombre: session.nombre, rol: session.rol } : null}
-      actions={esCajas ? <CartSheet /> : undefined}
+      actions={esCajas ? <CartSheet /> : seccion === "accesorios" ? <AccesoriosCartSheet /> : undefined}
     />
   );
 }

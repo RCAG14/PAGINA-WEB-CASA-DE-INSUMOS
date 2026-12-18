@@ -9,10 +9,10 @@ import {
   MonitorCog,
   type LucideIcon,
 } from "lucide-react";
-import { PRECIO_MINIMO_ACCESORIOS } from "@/data/accesorios";
 import { getPrecioMinimoCajas } from "@/lib/data/cajas";
 import { RUTA_ACCESORIOS } from "@/lib/secciones";
 import { getPrecioMinimoPaquetes } from "@/lib/data/desarrollo";
+import { getResumenAccesorios } from "@/lib/data/accesorios";
 import { formatPrice, formatUsd } from "@/lib/format";
 import { HOME_CONTAINER } from "@/lib/layout";
 import { cn } from "@/lib/utils";
@@ -39,9 +39,10 @@ type Opcion = {
  * (public/portada/), independiente del carrusel del hero de cada sitio.
  */
 export async function LandingChoices() {
-  const [precioCajas, precioPaquetes, { dict }] = await Promise.all([
+  const [precioCajas, precioPaquetes, resumenAccesorios, { dict }] = await Promise.all([
     getPrecioMinimoCajas(),
     getPrecioMinimoPaquetes(),
+    getResumenAccesorios(),
     getDictionary(),
   ]);
   const t = dict.homeLanding.choices;
@@ -64,9 +65,9 @@ export async function LandingChoices() {
     {
       href: RUTA_ACCESORIOS,
       icon: Headphones,
-      // Foto real del catálogo (src/data/accesorios.ts) en vez de ilustración.
+      // Foto real del catálogo de accesorios en vez de ilustración.
       imagenUrl: "/accesorios/30-jbl-tune-720bt-en-uso.jpg",
-      precioDesde: formatPrice(PRECIO_MINIMO_ACCESORIOS),
+      precioDesde: resumenAccesorios.total > 0 ? formatPrice(resumenAccesorios.precioMinimo) : null,
       ...t.accesorios,
     },
   ];

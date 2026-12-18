@@ -10,6 +10,7 @@ const ALLOWED_FOLDERS = new Set([
   "casa-de-insumos/landing/banners",
   "casa-de-insumos/landing/logo",
   "casa-de-insumos/productos",
+  "casa-de-insumos/accesorios",
   "casa-de-insumos/desarrollo-web/trabajos",
   "casa-de-insumos/desarrollo-web/hero",
 ]);

@@ -1,7 +1,4 @@
 import type { Metadata } from "next";
-import { VisitTracker } from "@/components/site/visit-tracker";
-import { SiteNavbar } from "@/components/site/site-navbar";
-import { SiteFooter } from "@/components/site/site-footer";
 import { AccesoriosHero } from "@/components/site/accesorios-hero";
 import { AccesoriosStand } from "@/components/site/accesorios-stand";
 import { AccesoriosCatalogo } from "@/components/site/accesorios-catalogo";
@@ -29,19 +26,14 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * Ventas por menor de accesorios: banner + stand + catálogo completo.
- * Productos, precios y fotos se editan en src/data/accesorios.ts.
+ * Productos, precios, stock y fotos se editan en /admin/accesorios.
  */
 export default function AccesoriosPage() {
   return (
     <>
-      <VisitTracker />
-      <SiteNavbar seccion="accesorios" />
-      <main className="flex-1">
-        <AccesoriosHero />
-        <AccesoriosStand />
-        <AccesoriosCatalogo />
-      </main>
-      <SiteFooter seccion="accesorios" />
+      <AccesoriosHero />
+      <AccesoriosStand />
+      <AccesoriosCatalogo />
     </>
   );
 }

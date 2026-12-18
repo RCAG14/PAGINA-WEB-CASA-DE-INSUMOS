@@ -4,6 +4,7 @@ import {
   ArrowRight,
   Boxes,
   Calculator,
+  Headphones,
   Lock,
   MonitorCog,
   Settings,
@@ -19,6 +20,7 @@ import { cn } from "@/lib/utils";
 
 const MODULO_ICONS: Record<ModuloClave, LucideIcon> = {
   cajas: Boxes,
+  accesorios: Headphones,
   cotizaciones: Calculator,
   "desarrollo-web": MonitorCog,
   rrhh: Users,

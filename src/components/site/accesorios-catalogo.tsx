@@ -1,18 +1,15 @@
 import Image from "next/image";
-import { Images, MessageCircle } from "lucide-react";
-import { LightboxProvider, LightboxTrigger } from "@/components/site/image-lightbox";
-import {
-  ACCESORIOS,
-  CATEGORIAS,
-  WHATSAPP_ACCESORIOS,
-  fotosDe,
-  type Accesorio,
-} from "@/data/accesorios";
+import Link from "next/link";
+import { Package } from "lucide-react";
+import { AgregarAccesorioBoton } from "@/components/site/agregar-accesorio";
+import { CATEGORIAS } from "@/data/accesorios";
+import { getAccesoriosPublicos, type AccesorioPublico } from "@/lib/data/accesorios";
 import { formatPrice } from "@/lib/format";
+import { RUTA_ACCESORIOS } from "@/lib/secciones";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { getDictionary } from "@/lib/i18n/locale";
 import { HOME_CONTAINER } from "@/lib/layout";
-import { buildWhatsAppLink, cn } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 type Textos = Dictionary["accesorios"];
 
@@ -22,12 +19,13 @@ type Textos = Dictionary["accesorios"];
  * categorías para saltar directo a cada grupo.
  */
 export async function AccesoriosCatalogo() {
-  const { dict } = await getDictionary();
+  const [{ dict }, accesorios] = await Promise.all([getDictionary(), getAccesoriosPublicos()]);
   const t = dict.accesorios;
+  const tienda = dict.tienda;
 
   const grupos = CATEGORIAS.map((c) => ({
     ...c,
-    productos: ACCESORIOS.filter((p) => p.categoria === c.slug),
+    productos: accesorios.filter((p) => p.categoria === c.slug),
   })).filter((g) => g.productos.length > 0);
 
   return (
@@ -78,7 +76,7 @@ export async function AccesoriosCatalogo() {
             <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-5 2xl:grid-cols-5">
               {g.productos.map((p) => (
                 <li key={p.id} className="flex">
-                  <TarjetaAccesorio producto={p} t={t} />
+                  <TarjetaAccesorio producto={p} t={t} tienda={tienda} />
                 </li>
               ))}
             </ul>
@@ -89,38 +87,37 @@ export async function AccesoriosCatalogo() {
   );
 }
 
-function TarjetaAccesorio({ producto: p, t }: { producto: Accesorio; t: Textos }) {
-  const fotos = fotosDe(p).map((src, i) => ({
-    src,
-    alt: t.photoAlt.replace("{nombre}", p.nombre).replace("{n}", String(i + 1)),
-  }));
-  const precio = formatPrice(p.precio);
-  const mensaje = t.whatsappMessage.replace("{nombre}", p.nombre).replace("{precio}", precio);
+function TarjetaAccesorio({
+  producto: p,
+  t,
+  tienda,
+}: {
+  producto: AccesorioPublico;
+  t: Textos;
+  tienda: Dictionary["tienda"];
+}) {
+  const href = `${RUTA_ACCESORIOS}/${p.slug}`;
+  const foto = p.fotos[0] ?? null;
 
   return (
-    <article className="flex w-full flex-col overflow-hidden rounded-xl border border-border/60 bg-card shadow-elevation-sm transition-shadow hover:shadow-elevation-md">
-      {fotos.length > 0 && (
-        <LightboxProvider images={fotos}>
-          <LightboxTrigger
-            src={fotos[0].src}
-            className={cn("group relative aspect-square w-full overflow-hidden bg-white", p.agotado && "grayscale")}
-          >
-            <Image
-              src={fotos[0].src}
-              alt={fotos[0].alt}
-              fill
-              sizes="(min-width: 1536px) 18vw, (min-width: 1024px) 23vw, (min-width: 768px) 31vw, 48vw"
-              className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
-            />
-            {fotos.length > 1 && (
-              <span className="absolute bottom-2 right-2 flex items-center gap-1 rounded-full bg-black/60 px-2 py-0.5 text-xs font-medium text-white backdrop-blur-sm">
-                <Images className="size-3.5" />
-                {fotos.length}
-              </span>
-            )}
-          </LightboxTrigger>
-        </LightboxProvider>
-      )}
+    <article className="group flex w-full flex-col overflow-hidden rounded-xl border border-border/60 bg-card shadow-elevation-sm transition-shadow hover:shadow-elevation-md">
+      <Link
+        href={href}
+        aria-label={`${tienda.viewDetails}: ${p.nombre}`}
+        className={cn("relative aspect-square w-full overflow-hidden bg-white", p.agotado && "grayscale")}
+      >
+        {foto ? (
+          <Image
+            src={foto}
+            alt={t.photoAlt.replace("{nombre}", p.nombre).replace("{n}", "1")}
+            fill
+            sizes="(min-width: 1536px) 18vw, (min-width: 1024px) 23vw, (min-width: 768px) 31vw, 48vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
+          />
+        ) : (
+          <Package className="absolute inset-0 m-auto size-10 text-muted-foreground" strokeWidth={1.2} />
+        )}
+      </Link>
 
       <div className="flex flex-1 flex-col gap-2 p-3 sm:p-4">
         {(p.marca || p.estado) && (
@@ -138,28 +135,24 @@ function TarjetaAccesorio({ producto: p, t }: { producto: Accesorio; t: Textos }
           </div>
         )}
         <h4 className="line-clamp-3 text-sm font-medium leading-snug text-foreground sm:text-base">
-          {p.nombre}
+          <Link href={href} className="transition-colors hover:text-primary">
+            {p.nombre}
+          </Link>
         </h4>
         {p.descripcion && (
           <p className="line-clamp-3 text-xs leading-relaxed text-muted-foreground sm:text-sm">
             {p.descripcion}
           </p>
         )}
-        <p className="mt-auto font-heading text-lg font-bold text-primary sm:text-xl">{precio}</p>
+        <p className="mt-auto font-heading text-lg font-bold text-primary sm:text-xl">{formatPrice(p.precio)}</p>
         {p.agotado ? (
-          <span className="rounded-lg bg-muted px-3 py-2.5 text-center text-sm font-semibold text-muted-foreground">
+          <span className="rounded-lg bg-muted px-3 py-2 text-center text-sm font-semibold text-muted-foreground">
             {t.soldOut}
           </span>
         ) : (
-          <a
-            href={buildWhatsAppLink(WHATSAPP_ACCESORIOS, mensaje)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-1.5 rounded-lg bg-primary px-3 py-2.5 text-center text-xs font-semibold text-primary-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40 sm:text-sm"
-          >
-            <MessageCircle className="size-4 shrink-0" strokeWidth={2} />
-            {t.orderCta}
-          </a>
+          <AgregarAccesorioBoton
+            producto={{ id: p.id, slug: p.slug, nombre: p.nombre, precio: p.precio, foto, stock: p.stock }}
+          />
         )}
       </div>
     </article>

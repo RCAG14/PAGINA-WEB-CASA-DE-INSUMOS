@@ -3,10 +3,17 @@ import { prisma } from "@/lib/prisma";
 import { SITE_URL } from "@/lib/site-url";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const cajas = await prisma.caja.findMany({
-    select: { slug: true, actualizado_en: true },
-    orderBy: { actualizado_en: "desc" },
-  });
+  const [cajas, accesorios] = await Promise.all([
+    prisma.caja.findMany({
+      select: { slug: true, actualizado_en: true },
+      orderBy: { actualizado_en: "desc" },
+    }),
+    prisma.accesorio.findMany({
+      where: { activo: true },
+      select: { slug: true, actualizado_en: true },
+      orderBy: { numero: "asc" },
+    }),
+  ]);
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: SITE_URL, changeFrequency: "weekly", priority: 1 },
@@ -22,5 +29,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...productRoutes];
+  const accesorioRoutes: MetadataRoute.Sitemap = accesorios.map((a) => ({
+    url: `${SITE_URL}/accesorios/${a.slug}`,
+    lastModified: a.actualizado_en,
+    changeFrequency: "weekly",
+    priority: 0.6,
+  }));
+
+  return [...staticRoutes, ...productRoutes, ...accesorioRoutes];
 }

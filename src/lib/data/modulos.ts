@@ -19,6 +19,13 @@ export const MODULOS_CONFIG = [
     href: null,
   },
   {
+    clave: "accesorios",
+    titulo: "Tienda de Accesorios",
+    descripcion:
+      "Catálogo de accesorios por menor, pedidos pagados por QR, cupones y ruleta del regalo, y decoración navideña.",
+    href: "/admin/accesorios",
+  },
+  {
     clave: "desarrollo-web",
     titulo: "Desarrollo de Software y Páginas Web",
     descripcion: "Seguimiento de proyectos de desarrollo a medida para clientes externos.",

@@ -148,7 +148,8 @@ model Cliente {
 
   creado_en DateTime @default(now())
 
-  pedidos Pedido[]
+  pedidos            Pedido[]
+  pedidos_accesorios PedidoAccesorio[]
 
   @@index([creado_en])
   @@map("clientes")
@@ -356,8 +357,8 @@ model ExtraDesarrollo {
   precio    Decimal @db.Decimal(10, 2)
 
   // Texto corto después del precio: "c/u", "por hora", "por año"... (opcional).
-  unidad    String?
-  unidad_en String?
+  unidad       String?
+  unidad_en    String?
   // Si es true se muestra "desde US$ X" — el monto final depende del alcance.
   precio_desde Boolean @default(false)
 
@@ -421,4 +422,126 @@ model Ajuste {
   actualizado_en DateTime @updatedAt
 
   @@map("ajustes")
+}
+
+// ─── Ventas por menor de accesorios (/accesorios) ───────────────────────────
+// Catálogo editable desde /admin/accesorios. Las categorías son fijas en código
+// (src/data/accesorios.ts → CATEGORIAS); aquí se guarda su slug.
+model Accesorio {
+  id     String @id @default(cuid())
+  // Número de catálogo visible (orden dentro de cada categoría).
+  numero Int    @unique
+  slug   String @unique
+
+  nombre      String
+  categoria   String
+  precio      Decimal  @db.Decimal(10, 2)
+  marca       String?
+  // null = nuevo. Si no es nuevo: "Usado, como nuevo", "Usado, buen estado"...
+  estado      String?
+  descripcion String?
+  // Rutas públicas (/accesorios/...) o URLs de Supabase Storage; la primera es la principal.
+  fotos       String[] @default([])
+
+  // null = sin control de stock (siempre disponible). Un número se descuenta
+  // con cada pedido y en 0 se muestra "Agotado".
+  stock  Int?
+  activo Boolean @default(true)
+
+  creado_en      DateTime @default(now())
+  actualizado_en DateTime @updatedAt
+
+  pedido_detalles PedidoAccesorioDetalle[]
+
+  @@index([activo, categoria, numero])
+  @@map("accesorios")
+}
+
+// Pedido de accesorios: se paga completo (QR) y se coordina por WhatsApp.
+// Estados: "Pendiente de pago" → "Pagado" → "Entregado", o "Cancelado".
+model PedidoAccesorio {
+  id     String @id @default(cuid())
+  codigo String @unique
+
+  cliente_id String
+  cliente    Cliente @relation(fields: [cliente_id], references: [id])
+
+  estado  String @default("Pendiente de pago")
+  // "recojo" (en el stand) o "envio".
+  entrega String @default("recojo")
+
+  subtotal     Decimal @db.Decimal(10, 2)
+  descuento    Decimal @default(0) @db.Decimal(10, 2)
+  total        Decimal @db.Decimal(10, 2)
+  envio_gratis Boolean @default(false)
+
+  // Cupón de la ruleta canjeado en este pedido (si hubo premio).
+  cupon_id String?      @unique
+  cupon    CuponRuleta? @relation(fields: [cupon_id], references: [id])
+
+  fecha_creacion DateTime @default(now())
+  actualizado_en DateTime @updatedAt
+
+  detalles PedidoAccesorioDetalle[]
+
+  @@index([fecha_creacion])
+  @@map("pedidos_accesorios")
+}
+
+model PedidoAccesorioDetalle {
+  id String @id @default(cuid())
+
+  pedido_id String
+  pedido    PedidoAccesorio @relation(fields: [pedido_id], references: [id], onDelete: Cascade)
+
+  accesorio_id String
+  accesorio    Accesorio @relation(fields: [accesorio_id], references: [id])
+
+  // Copia del nombre al momento de la compra (el producto puede cambiar luego).
+  nombre          String
+  cantidad        Int
+  precio_unitario Decimal @db.Decimal(10, 2)
+
+  @@index([pedido_id])
+  @@map("pedidos_accesorios_detalle")
+}
+
+// Cupones que el admin genera y entrega a un cliente. Con un cupón válido el
+// cliente gira la ruleta del regalo (hasta N giros mientras salga "vuelve a
+// intentarlo"). El premio queda guardado aquí y se canjea en un pedido.
+model CuponRuleta {
+  id     String @id @default(cuid())
+  codigo String @unique
+
+  cliente_nombre   String
+  cliente_telefono String?
+  nota             String?
+  creado_por       String?
+  creado_en        DateTime @default(now())
+
+  // "envio_gratis" | "descuento_15" | "descuento_5"; null = sin premio (aún).
+  premio      String?
+  canjeado_en DateTime?
+  anulado     Boolean   @default(false)
+
+  giros  GiroRuleta[]
+  pedido PedidoAccesorio?
+
+  @@index([creado_en])
+  @@map("cupones_ruleta")
+}
+
+model GiroRuleta {
+  id String @id @default(cuid())
+
+  cupon_id String
+  cupon    CuponRuleta @relation(fields: [cupon_id], references: [id], onDelete: Cascade)
+
+  numero    Int
+  // "envio_gratis" | "descuento_15" | "descuento_5" | "reintentar"
+  resultado String
+  creado_en DateTime @default(now())
+
+  @@unique([cupon_id, numero])
+  @@map("giros_ruleta")
 }

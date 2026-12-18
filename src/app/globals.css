@@ -165,3 +165,20 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Copos de nieve (src/components/site/copos-nieve.tsx). */
+@keyframes caer-copo {
+  0% {
+    transform: translate3d(0, -2rem, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(var(--copo-drift, 0px), 105vh, 0) rotate(300deg);
+  }
+}
+
+.copo-nieve {
+  animation-name: caer-copo;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
