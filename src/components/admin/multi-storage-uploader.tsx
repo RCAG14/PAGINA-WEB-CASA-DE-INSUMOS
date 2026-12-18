@@ -61,6 +61,8 @@ export function MultiStorageUploader({
   function handleRemove(index: number) {
     const toDelete = value[index];
     onChange(value.filter((_, i) => i !== index));
+    // Fotos fuera de Storage (p. ej. en /public) no tienen path: no hay nada que borrar.
+    if (!toDelete.path) return;
     void fetch("/api/upload", {
       method: "DELETE",
       headers: { "Content-Type": "application/json" },
@@ -81,7 +83,7 @@ export function MultiStorageUploader({
       <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
         {value.map((asset, i) => (
           <div
-            key={asset.path}
+            key={asset.path || asset.url}
             className="relative aspect-square overflow-hidden border border-border bg-muted/40"
           >
             {/* Asset externo de Supabase Storage sin dimensiones fijas conocidas de antemano en este preview. */}
