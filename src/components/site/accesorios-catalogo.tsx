@@ -123,9 +123,28 @@ function TarjetaAccesorio({ producto: p, t }: { producto: Accesorio; t: Textos }
       )}
 
       <div className="flex flex-1 flex-col gap-2 p-3 sm:p-4">
+        {(p.marca || p.estado) && (
+          <div className="flex flex-wrap items-center gap-1.5">
+            {p.marca && (
+              <span className="font-mono-technical text-[11px] uppercase tracking-wider text-muted-foreground">
+                {p.marca}
+              </span>
+            )}
+            {p.estado && (
+              <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-900">
+                {p.estado}
+              </span>
+            )}
+          </div>
+        )}
         <h4 className="line-clamp-3 text-sm font-medium leading-snug text-foreground sm:text-base">
           {p.nombre}
         </h4>
+        {p.descripcion && (
+          <p className="line-clamp-3 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+            {p.descripcion}
+          </p>
+        )}
         <p className="mt-auto font-heading text-lg font-bold text-primary sm:text-xl">{precio}</p>
         {p.agotado ? (
           <span className="rounded-lg bg-muted px-3 py-2.5 text-center text-sm font-semibold text-muted-foreground">
