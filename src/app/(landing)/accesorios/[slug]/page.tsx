@@ -13,8 +13,9 @@ import {
 } from "@/components/ui/breadcrumb";
 import { LightboxProvider, LightboxTrigger } from "@/components/site/image-lightbox";
 import { AgregarAccesorioPanel } from "@/components/site/agregar-accesorio";
-import { WHATSAPP_ACCESORIOS, nombreCategoria } from "@/data/accesorios";
+import { nombreCategoria } from "@/data/accesorios";
 import { getAccesorioPorSlug, getAccesoriosRelacionados } from "@/lib/data/accesorios";
+import { getNumeroWhatsappPrincipal } from "@/lib/data/contacto";
 import { formatPrice } from "@/lib/format";
 import { getDictionary } from "@/lib/i18n/locale";
 import { HOME_CONTAINER } from "@/lib/layout";
@@ -44,7 +45,11 @@ export async function generateMetadata(props: PageProps<"/accesorios/[slug]">): 
 /** Ficha individual de un accesorio: fotos, precio, datos y compra. */
 export default async function FichaAccesorioPage(props: PageProps<"/accesorios/[slug]">) {
   const { slug } = await props.params;
-  const [p, { dict }] = await Promise.all([getAccesorioPorSlug(slug), getDictionary()]);
+  const [p, { dict }, whatsappNumero] = await Promise.all([
+    getAccesorioPorSlug(slug),
+    getDictionary(),
+    getNumeroWhatsappPrincipal(),
+  ]);
   if (!p) notFound();
 
   const relacionados = await getAccesoriosRelacionados(p.categoria, p.id);
@@ -170,14 +175,16 @@ export default async function FichaAccesorioPage(props: PageProps<"/accesorios/[
             />
           )}
 
-          <a
-            href={buildWhatsAppLink(WHATSAPP_ACCESORIOS, consulta)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
-          >
-            <MessageCircle className="size-4" /> {t.askWhatsapp}
-          </a>
+          {whatsappNumero && (
+            <a
+              href={buildWhatsAppLink(whatsappNumero, consulta)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
+            >
+              <MessageCircle className="size-4" /> {t.askWhatsapp}
+            </a>
+          )}
 
           <ul className="flex flex-col gap-2 rounded-xl border border-border/60 bg-secondary/50 p-4 text-sm">
             <li className="flex items-start gap-2.5">

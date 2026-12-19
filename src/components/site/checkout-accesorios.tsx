@@ -23,7 +23,7 @@ import {
 } from "@/lib/phone-countries";
 import { PREMIOS, type PremioClave } from "@/lib/ruleta";
 import { RUTA_ACCESORIOS } from "@/lib/secciones";
-import { cn } from "@/lib/utils";
+import { buildWhatsAppLink, cn } from "@/lib/utils";
 
 const SECCION = "overflow-hidden rounded-xl border border-border/60 bg-card shadow-elevation-sm";
 const SECCION_TITULO =
@@ -36,14 +36,15 @@ export function CheckoutAccesorios({
   whatsapp,
 }: {
   premio: PremioClave | null;
-  whatsapp: string;
+  /** Número de /admin/configuracion/contacto; null si no hay ninguno activo. */
+  whatsapp: string | null;
 }) {
   const { lineas, subtotal, totalItems, vaciar, listo } = useCarritoAccesorios();
   const { dict, locale } = useI18n();
   const t = dict.tienda;
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
-  const [exito, setExito] = useState<{ codigo: string; link: string } | null>(null);
+  const [exito, setExito] = useState<{ codigo: string; link: string | null } | null>(null);
   const [pais, setPais] = useState(DEFAULT_PHONE_COUNTRY);
   const [telefono, setTelefono] = useState("");
   const [telefonoTocado, setTelefonoTocado] = useState(false);
@@ -69,7 +70,7 @@ export function CheckoutAccesorios({
     }
 
     // Se abre la pestaña dentro del clic para que el navegador no la bloquee.
-    const ventana = window.open("about:blank", "_blank");
+    const ventana = whatsapp ? window.open("about:blank", "_blank") : null;
     if (ventana) ventana.opener = null;
 
     startTransition(async () => {
@@ -95,8 +96,8 @@ export function CheckoutAccesorios({
       ]
         .filter(Boolean)
         .join("\n");
-      const link = `https://wa.me/${whatsapp}?text=${encodeURIComponent(mensaje)}`;
-      if (ventana) ventana.location.href = link;
+      const link = whatsapp ? buildWhatsAppLink(whatsapp, mensaje) : null;
+      if (ventana && link) ventana.location.href = link;
       setExito({ codigo: p.codigo, link });
       vaciar();
     });
@@ -112,14 +113,16 @@ export function CheckoutAccesorios({
           {t.successTitle.replace("{codigo}", exito.codigo)}
         </h1>
         <p className="text-base text-muted-foreground">{t.successDesc}</p>
-        <a
-          href={exito.link}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={buttonVariants({ size: "lg", className: "gap-2" })}
-        >
-          <MessageCircle className="size-4" /> {t.openWhatsapp}
-        </a>
+        {exito.link && (
+          <a
+            href={exito.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonVariants({ size: "lg", className: "gap-2" })}
+          >
+            <MessageCircle className="size-4" /> {t.openWhatsapp}
+          </a>
+        )}
         <Link href={`${RUTA_ACCESORIOS}#catalogo`} className="text-sm font-medium text-primary hover:underline">
           {t.backToCatalog}
         </Link>

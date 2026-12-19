@@ -1,14 +1,15 @@
 import { ExternalLink, MapPin, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ScrollReveal } from "@/components/site/scroll-reveal";
-import { STAND, WHATSAPP_ACCESORIOS } from "@/data/accesorios";
+import { STAND } from "@/data/accesorios";
+import { getNumeroWhatsappPrincipal } from "@/lib/data/contacto";
 import { getDictionary } from "@/lib/i18n/locale";
 import { HOME_CONTAINER } from "@/lib/layout";
 import { buildWhatsAppLink, cn } from "@/lib/utils";
 
 /** Ubicación del stand de accesorios: dirección + mapa de Google Maps embebido. */
 export async function AccesoriosStand() {
-  const { dict } = await getDictionary();
+  const [{ dict }, whatsappNumero] = await Promise.all([getDictionary(), getNumeroWhatsappPrincipal()]);
   const t = dict.accesorios;
 
   return (
@@ -47,21 +48,23 @@ export async function AccesoriosStand() {
               {t.standMapLink}
               <ExternalLink className="size-3.5 opacity-70" />
             </Button>
-            <Button
-              render={
-                <a
-                  href={buildWhatsAppLink(WHATSAPP_ACCESORIOS, dict.homeLanding.contactMessage)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                />
-              }
-              nativeButton={false}
-              size="lg"
-              variant="outline"
-            >
-              <MessageCircle className="size-4" />
-              WhatsApp
-            </Button>
+            {whatsappNumero && (
+              <Button
+                render={
+                  <a
+                    href={buildWhatsAppLink(whatsappNumero, dict.homeLanding.contactMessage)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  />
+                }
+                nativeButton={false}
+                size="lg"
+                variant="outline"
+              >
+                <MessageCircle className="size-4" />
+                WhatsApp
+              </Button>
+            )}
           </div>
         </ScrollReveal>
 
