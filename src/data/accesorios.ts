@@ -1,12 +1,13 @@
 /**
- * Ajustes fijos de "Ventas por menor de accesorios" (/accesorios): WhatsApp,
- * stand, categorías y fotos del banner.
+ * Ajustes fijos de "Ventas por menor de accesorios" (/accesorios): stand,
+ * categorías y fotos del banner.
+ *
+ * El WhatsApp NO va aquí: sale del primer número activo de
+ * /admin/configuracion/contacto (getNumeroWhatsapp en src/lib/data/contacto.ts).
  *
  * Los PRODUCTOS (nombre, precio, stock, fotos, estado) viven en la base de
  * datos y se editan en /admin/accesorios. Ver src/lib/data/accesorios.ts.
  */
-
-export const WHATSAPP_ACCESORIOS = "59169740628";
 
 export const STAND = {
   nombre: "Galería Ganesha",

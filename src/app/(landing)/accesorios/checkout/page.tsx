@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { CheckoutAccesorios } from "@/components/site/checkout-accesorios";
-import { WHATSAPP_ACCESORIOS } from "@/data/accesorios";
+import { getNumeroWhatsapp } from "@/lib/data/contacto";
 import { getPremioVigente } from "@/lib/data/ruleta";
 import { COOKIE_CUPON } from "@/lib/ruleta";
 
@@ -14,6 +14,6 @@ export const metadata: Metadata = {
 
 export default async function CheckoutAccesoriosPage() {
   const codigo = (await cookies()).get(COOKIE_CUPON)?.value;
-  const premio = await getPremioVigente(codigo);
-  return <CheckoutAccesorios premio={premio?.premio ?? null} whatsapp={WHATSAPP_ACCESORIOS} />;
+  const [premio, whatsapp] = await Promise.all([getPremioVigente(codigo), getNumeroWhatsapp()]);
+  return <CheckoutAccesorios premio={premio?.premio ?? null} whatsapp={whatsapp} />;
 }

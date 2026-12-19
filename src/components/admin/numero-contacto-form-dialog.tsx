@@ -55,8 +55,8 @@ export function NumeroContactoFormDialog({
               {numeroContacto ? "Editar número" : "Nuevo número de contacto"}
             </DialogTitle>
             <DialogDescription>
-              El primer número activo (por orden) es el que se usa para redirigir al cliente
-              desde el checkout hacia WhatsApp.
+              El primer número activo (por orden) es el WhatsApp de toda la página: checkout,
+              accesorios, pie de página, cotizaciones y recibos.
             </DialogDescription>
           </DialogHeader>
 

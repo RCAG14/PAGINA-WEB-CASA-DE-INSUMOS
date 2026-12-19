@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { toDecimalNumber } from "@/lib/data/decimal";
 import { getLogo } from "@/lib/data/landing";
+import { getNumeroWhatsapp, numeroParaMostrar } from "@/lib/data/contacto";
 
 export interface LineaDocumento {
   nombre: string;
@@ -18,6 +19,8 @@ export interface DatosDocumentoPedido {
   lineas: LineaDocumento[];
   total: number;
   logoUrl: string | null;
+  /** WhatsApp de /admin/configuracion/contacto, listo para mostrar. */
+  telefonoEmpresa: string;
 }
 
 const fechaFormatter = new Intl.DateTimeFormat("es-BO", {
@@ -37,7 +40,7 @@ export async function obtenerDatosDocumentoPedido(
 
   if (!pedido || !pedido.cliente.email) return null;
 
-  const logo = await getLogo();
+  const [logo, whatsapp] = await Promise.all([getLogo(), getNumeroWhatsapp()]);
 
   return {
     codigoPedido: pedido.codigo_pedido,
@@ -56,5 +59,6 @@ export async function obtenerDatosDocumentoPedido(
     }),
     total: toDecimalNumber(pedido.total_estimado),
     logoUrl: logo?.url ?? null,
+    telefonoEmpresa: numeroParaMostrar(whatsapp),
   };
 }

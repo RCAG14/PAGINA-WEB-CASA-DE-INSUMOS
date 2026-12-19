@@ -18,6 +18,7 @@ function revalidarTodo() {
   revalidatePath("/");
   revalidatePath("/cajas-devoluciones-amazon-bolivia");
   revalidatePath("/checkout");
+  revalidatePath("/accesorios", "layout");
 }
 
 export async function crearRedSocialAction(input: RedSocialInput) {
