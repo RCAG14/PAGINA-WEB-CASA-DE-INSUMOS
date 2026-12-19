@@ -3,7 +3,6 @@ import type { DatosDocumentoPedido } from "@/lib/email/datos-documento-pedido";
 import type { TipoDocumentoPedido } from "@/lib/email/plantilla-documento-pedido";
 
 const EMPRESA_DIRECCION = "Calle Calatayud, La Paz, Bolivia";
-const EMPRESA_TELEFONO = "64047012";
 
 const VERDE_MARCA: [number, number, number] = [30, 58, 47]; // #1E3A2F
 const DORADO_MARCA: [number, number, number] = [140, 109, 70]; // #8C6D46
@@ -63,7 +62,7 @@ export async function construirPdfDocumento(
 
   doc.setFontSize(9);
   doc.setTextColor(120);
-  doc.text(`${EMPRESA_DIRECCION} · Tel: ${EMPRESA_TELEFONO}`, margenIzq, 24);
+  doc.text(`${EMPRESA_DIRECCION} · Tel: ${data.telefonoEmpresa}`, margenIzq, 24);
 
   doc.setFontSize(13);
   doc.setTextColor(...DORADO_MARCA);

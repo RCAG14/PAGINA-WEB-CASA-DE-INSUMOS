@@ -4,7 +4,6 @@ import type { DatosDocumentoPedido } from "@/lib/email/datos-documento-pedido";
 export type TipoDocumentoPedido = "cotizacion" | "recibo";
 
 const EMPRESA_DIRECCION = "Calle Calatayud, La Paz, Bolivia";
-const EMPRESA_TELEFONO = "64047012";
 
 function escapeHtml(value: string) {
   return value
@@ -20,10 +19,10 @@ function textoIntro(tipo: TipoDocumentoPedido, codigoPedido: string) {
     : `Tu pedido Nº <strong>${escapeHtml(codigoPedido)}</strong> ha sido completado y entregado. Adjuntamos tu recibo oficial en PDF.`;
 }
 
-function textoCierre(tipo: TipoDocumentoPedido) {
+function textoCierre(tipo: TipoDocumentoPedido, telefono: string) {
   return tipo === "cotizacion"
-    ? `Para confirmar tu pedido, envíanos el comprobante de pago por WhatsApp al ${EMPRESA_TELEFONO} indicando tu número de pedido. ¡Gracias por confiar en nosotros!`
-    : `¡Gracias por tu compra y por confiar en CASA DE INSUMOS! Si tienes alguna consulta, puedes escribirnos al WhatsApp ${EMPRESA_TELEFONO}.`;
+    ? `Para confirmar tu pedido, envíanos el comprobante de pago por WhatsApp al ${escapeHtml(telefono)} indicando tu número de pedido. ¡Gracias por confiar en nosotros!`
+    : `¡Gracias por tu compra y por confiar en CASA DE INSUMOS! Si tienes alguna consulta, puedes escribirnos al WhatsApp ${escapeHtml(telefono)}.`;
 }
 
 export function construirHtmlDocumento(
@@ -51,7 +50,7 @@ export function construirHtmlDocumento(
     <div style="text-align:center;margin-bottom:24px;">
       ${logoHtml}
       <h1 style="margin:12px 0 4px;color:#1E3A2F;font-size:22px;letter-spacing:1px;">CASA DE INSUMOS</h1>
-      <p style="margin:0;color:#8C6D46;font-size:12px;">${EMPRESA_DIRECCION} · Tel: ${EMPRESA_TELEFONO}</p>
+      <p style="margin:0;color:#8C6D46;font-size:12px;">${EMPRESA_DIRECCION} · Tel: ${escapeHtml(data.telefonoEmpresa)}</p>
     </div>
 
     <p style="font-size:15px;color:#2b2b2b;margin:0 0 12px;">Hola <strong>${escapeHtml(data.clienteNombre)}</strong>,</p>
@@ -78,7 +77,7 @@ export function construirHtmlDocumento(
       Lugar de entrega: <strong>${escapeHtml(data.lugarEntrega)}</strong>
     </p>
 
-    <p style="font-size:14px;color:#2b2b2b;margin:0;">${textoCierre(tipo)}</p>
+    <p style="font-size:14px;color:#2b2b2b;margin:0;">${textoCierre(tipo, data.telefonoEmpresa)}</p>
   </div>
 
   <p style="text-align:center;color:#8a8a8a;font-size:11px;margin-top:20px;">

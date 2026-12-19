@@ -13,7 +13,8 @@ import {
 } from "@/components/ui/breadcrumb";
 import { LightboxProvider, LightboxTrigger } from "@/components/site/image-lightbox";
 import { AgregarAccesorioPanel } from "@/components/site/agregar-accesorio";
-import { WHATSAPP_ACCESORIOS, nombreCategoria } from "@/data/accesorios";
+import { nombreCategoria } from "@/data/accesorios";
+import { getNumeroWhatsapp } from "@/lib/data/contacto";
 import { getAccesorioPorSlug, getAccesoriosRelacionados } from "@/lib/data/accesorios";
 import { formatPrice } from "@/lib/format";
 import { getDictionary } from "@/lib/i18n/locale";
@@ -44,7 +45,11 @@ export async function generateMetadata(props: PageProps<"/accesorios/[slug]">): 
 /** Ficha individual de un accesorio: fotos, precio, datos y compra. */
 export default async function FichaAccesorioPage(props: PageProps<"/accesorios/[slug]">) {
   const { slug } = await props.params;
-  const [p, { dict }] = await Promise.all([getAccesorioPorSlug(slug), getDictionary()]);
+  const [p, { dict }, whatsapp] = await Promise.all([
+    getAccesorioPorSlug(slug),
+    getDictionary(),
+    getNumeroWhatsapp(),
+  ]);
   if (!p) notFound();
 
   const relacionados = await getAccesoriosRelacionados(p.categoria, p.id);
@@ -171,7 +176,7 @@ export default async function FichaAccesorioPage(props: PageProps<"/accesorios/[
           )}
 
           <a
-            href={buildWhatsAppLink(WHATSAPP_ACCESORIOS, consulta)}
+            href={buildWhatsAppLink(whatsapp, consulta)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline"

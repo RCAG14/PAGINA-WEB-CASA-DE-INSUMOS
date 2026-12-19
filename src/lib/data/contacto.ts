@@ -51,6 +51,20 @@ export const getNumeroWhatsappPrincipal = cache(async () => {
   return numero?.numero ?? null;
 });
 
+/** Solo se usa si en el admin no hay ningún número activo, para no dejar enlaces rotos. */
+const WHATSAPP_RESPALDO = "59169740628";
+
+/** Número de WhatsApp del admin, o el de respaldo si no hay ninguno activo. */
+export async function getNumeroWhatsapp(): Promise<string> {
+  return (await getNumeroWhatsappPrincipal()) ?? WHATSAPP_RESPALDO;
+}
+
+/** El mismo número para mostrar en textos (sin el 591 de Bolivia): 59169740628 → 69740628. */
+export function numeroParaMostrar(numero: string): string {
+  const digitos = numero.replace(/\D/g, "");
+  return digitos.startsWith("591") && digitos.length === 11 ? digitos.slice(3) : digitos;
+}
+
 export async function crearNumeroContacto(input: NumeroContactoInput) {
   const count = await prisma.numeroContacto.count();
   return prisma.numeroContacto.create({ data: { ...input, orden: count } });
