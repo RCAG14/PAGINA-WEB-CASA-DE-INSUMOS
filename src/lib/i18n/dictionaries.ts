@@ -16,7 +16,7 @@ const es = {
     accesorios: {
       title: "Ventas por menor de accesorios en La Paz | Casa de Insumos",
       description:
-        "Auriculares, audífonos, cargadores, cables, power banks, smartwatch y cámaras nuevos, con garantía de tienda de 1 año. Pide por WhatsApp o visítanos en Galería Ganesha, La Paz.",
+        "Auriculares, audífonos, cargadores, cables, power banks, smartwatch y cámaras nuevos, con garantía de tienda de 3 meses. Pide por WhatsApp o visítanos en Galería Ganesha, La Paz.",
     },
     cajas: {
       title: "Cajas de Devoluciones de Amazon en Bolivia",
@@ -252,12 +252,12 @@ const es = {
   accesorios: {
     eyebrow: "Tienda de accesorios",
     title: "Ventas por menor de accesorios",
-    slogan: "Confiables, nuevos y con garantía de tienda de 1 año",
+    slogan: "Confiables, nuevos y con garantía de tienda de 3 meses",
     description:
       "Auriculares, cargadores, power banks, smartwatch, cámaras y más. Pide por WhatsApp o visítanos en nuestro stand.",
     ctaCatalog: "Ver catálogo",
     ctaStand: "Cómo llegar",
-    chips: ["Productos nuevos", "Garantía de 1 año", "Pedido por WhatsApp"],
+    chips: ["Productos nuevos", "Garantía de 3 meses", "Pedido por WhatsApp"],
     productsLabel: "productos",
     standEyebrow: "Nuestro nuevo stand",
     standTitle: "Visítanos en {nombre}",
@@ -534,7 +534,7 @@ const es = {
         titulo: "Ventas por menor de accesorios",
         puntos: [
           "Auriculares, cargadores, power banks y más",
-          "Nuevos y con garantía de tienda de 1 año",
+          "Nuevos y con garantía de tienda de 3 meses",
           "Pedido directo por WhatsApp o en nuestro stand",
         ],
         cta: "Ver accesorios",
@@ -722,7 +722,7 @@ const en: typeof es = {
     accesorios: {
       title: "Retail accessories in La Paz | Casa de Insumos",
       description:
-        "Brand new earbuds, headphones, chargers, cables, power banks, smartwatches and cameras with a 1-year store warranty. Order on WhatsApp or visit us at Galería Ganesha, La Paz.",
+        "Brand new earbuds, headphones, chargers, cables, power banks, smartwatches and cameras with a 3-month store warranty. Order on WhatsApp or visit us at Galería Ganesha, La Paz.",
     },
     organization:
       "Amazon return boxes in Bolivia with verified manifests, and custom web development for businesses in any country.",
@@ -942,12 +942,12 @@ const en: typeof es = {
   accesorios: {
     eyebrow: "Accessories store",
     title: "Retail accessories",
-    slogan: "Reliable, brand new and with a 1-year store warranty",
+    slogan: "Reliable, brand new and with a 3-month store warranty",
     description:
       "Earbuds, chargers, power banks, smartwatches, cameras and more. Order on WhatsApp or visit our stand.",
     ctaCatalog: "View catalog",
     ctaStand: "Directions",
-    chips: ["Brand new products", "1-year warranty", "Order on WhatsApp"],
+    chips: ["Brand new products", "3-month warranty", "Order on WhatsApp"],
     productsLabel: "products",
     standEyebrow: "Our new stand",
     standTitle: "Visit us at {nombre}",
@@ -1224,7 +1224,7 @@ const en: typeof es = {
         titulo: "Retail Accessories",
         puntos: [
           "Earbuds, chargers, power banks and more",
-          "Brand new with a 1-year store warranty",
+          "Brand new with a 3-month store warranty",
           "Order on WhatsApp or at our stand",
         ],
         cta: "View accessories",
